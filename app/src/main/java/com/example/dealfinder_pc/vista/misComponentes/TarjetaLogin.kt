@@ -74,7 +74,7 @@ fun Login(
         
         Text(
             text = stringResource(R.string.login_lema),
-            fontSize = 18.sp,
+            fontSize = 22.sp,
             fontFamily = bodyFontFamily,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(bottom = 10.dp)
@@ -138,7 +138,8 @@ fun Login(
                 text = errorMessage,
                 color = MaterialTheme.colorScheme.error,
                 fontFamily = bodyFontFamily,
-                fontSize = 14.sp
+                fontSize = 18.sp,
+                textAlign = TextAlign.Center
             )
         }
 

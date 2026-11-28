@@ -105,7 +105,7 @@ fun Boton(
         Text(
             text = nombreTextoDirecto ?: stringResource(id = nombre),
             fontFamily = displayFontFamily,
-            fontSize = 12.sp
+            fontSize = 14.sp
         )
     }
 }

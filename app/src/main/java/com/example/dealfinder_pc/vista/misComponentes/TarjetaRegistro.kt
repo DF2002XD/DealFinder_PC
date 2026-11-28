@@ -58,7 +58,7 @@ fun Registro(
 
         Text(
             text = stringResource(R.string.registro_lema),
-            fontSize = 18.sp,
+            fontSize = 22.sp,
             fontFamily = bodyFontFamily,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(bottom = 32.dp)
@@ -82,7 +82,7 @@ fun Registro(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        CampoContrasenhaSiempreVisible(
+        CampoContrasenha(
             valor = contrasenha,
             onValorCambiado = onContrasenhaChange,
             placeholder = R.string.campo_contrasena,
@@ -104,7 +104,8 @@ fun Registro(
                 text = errorMessage,
                 color = MaterialTheme.colorScheme.error,
                 fontFamily = bodyFontFamily,
-                fontSize = 14.sp
+                fontSize = 18.sp,
+                textAlign = TextAlign.Center
             )
         }
 

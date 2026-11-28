@@ -62,7 +62,7 @@ fun RecuperarContrasenha(
 
         Text(
             text = stringResource(R.string.recuperar_descripcion),
-            fontSize = 16.sp,
+            fontSize = 20.sp,
             fontFamily = bodyFontFamily,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -82,7 +82,7 @@ fun RecuperarContrasenha(
                 text = errorMessage,
                 color = MaterialTheme.colorScheme.error,
                 fontFamily = bodyFontFamily,
-                fontSize = 14.sp,
+                fontSize = 18.sp,
                 textAlign = TextAlign.Center
             )
         }

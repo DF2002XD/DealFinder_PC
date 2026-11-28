@@ -23,6 +23,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.dealfinder_pc.R
 import com.example.dealfinder_pc.ui.theme.DealFinder_PCTheme
 import com.example.dealfinder_pc.ui.theme.bodyFontFamily
@@ -60,6 +61,7 @@ fun CampoContrasenha(
         shape = RectangleShape,
         textStyle = androidx.compose.ui.text.TextStyle(
             fontFamily = bodyFontFamily,
+            fontSize = 24.sp,
             color = MaterialTheme.colorScheme.onSurface
         ),
         colors = TextFieldDefaults.colors(
@@ -120,6 +122,7 @@ fun CampoContrasenhaSiempreVisible(
         shape = RectangleShape,
         textStyle = androidx.compose.ui.text.TextStyle(
             fontFamily = bodyFontFamily,
+            fontSize = 24.sp,
             color = MaterialTheme.colorScheme.onSurface
         ),
         colors = TextFieldDefaults.colors(
@@ -170,6 +173,7 @@ fun CampoTexto(
         shape = RectangleShape,
         textStyle = androidx.compose.ui.text.TextStyle(
             fontFamily = bodyFontFamily,
+            fontSize = 24.sp,
             color = MaterialTheme.colorScheme.onSurface
         ),
         colors = TextFieldDefaults.colors(
@@ -219,6 +223,7 @@ fun CampoCorreo(
         shape = RectangleShape,
         textStyle = androidx.compose.ui.text.TextStyle(
             fontFamily = bodyFontFamily,
+            fontSize = 24.sp,
             color = MaterialTheme.colorScheme.onSurface
         ),
         colors = TextFieldDefaults.colors(
@@ -269,6 +274,7 @@ fun CampoImporte(
         shape = RectangleShape,
         textStyle = androidx.compose.ui.text.TextStyle(
             fontFamily = bodyFontFamily,
+            fontSize = 24.sp,
             color = MaterialTheme.colorScheme.onSurface
         ),
         colors = TextFieldDefaults.colors(

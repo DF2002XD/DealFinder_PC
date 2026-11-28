@@ -57,7 +57,7 @@ fun TarjetaRestablecerContra(
 
         Text(
             text = stringResource(R.string.restablecer_descripcion, correo),
-            fontSize = 16.sp,
+            fontSize = 20.sp,
             fontFamily = bodyFontFamily,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -95,7 +95,8 @@ fun TarjetaRestablecerContra(
                 text = errorMessage,
                 color = MaterialTheme.colorScheme.error,
                 fontFamily = bodyFontFamily,
-                fontSize = 14.sp
+                fontSize = 18.sp,
+                textAlign = TextAlign.Center
             )
         }
 
