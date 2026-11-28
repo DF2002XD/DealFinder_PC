@@ -14,8 +14,14 @@ object NetworkModule {
     // Variable en memoria para almacenar el token.
     var authToken: String? = null
 
-    // Cambia esto a la IP de tu servidor real cuando lo despliegues.
-    private const val BASE_URL = "http://10.0.2.2:8080/"
+    // Descomenta la siguiente línea para pruebas solo en el Emulador:
+    // private const val BASE_URL = "http://10.0.2.2:8080/"
+
+    // Apuntando a la IP local del PC para que funcione tanto en el emulador como en el móvil físico
+    // private const val BASE_URL = "http://192.168.0.13:8080/"
+
+    // Descomenta esta línea (y añade tu URL) cuando subas Spring Boot a Internet:
+     private const val BASE_URL = "https://dealfinderpc-production.up.railway.app/"
 
     // Interceptor que inyecta el token en la cabecera Authorization de cada petición HTTP
     private val authInterceptor = Interceptor { chain ->
