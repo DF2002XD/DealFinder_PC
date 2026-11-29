@@ -93,13 +93,15 @@ class FiltrosViewModel(
     }
 
     fun limpiarFiltros() {
+        // Al limpiar, restauramos las tiendas guardadas en el perfil para que no se desmarquen
+        cargarTiendasGuardadas()
+        
         _uiState.update {
             it.copy(
                 ordenSeleccionado = "",
                 precioMaximo = "",
                 soloGratis = false,
                 soloEnOferta = false
-                // No limpiamos las tiendas seleccionadas porque suelen ser preferencias globales
             )
         }
     }
