@@ -21,6 +21,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Snackbar
+import androidx.compose.ui.graphics.RectangleShape
 import com.example.dealfinder_pc.R
 import com.example.dealfinder_pc.ui.theme.DealFinder_PCTheme
 import com.example.dealfinder_pc.ui.theme.bodyFontFamily
@@ -116,6 +120,28 @@ fun BottomAppBarNav(
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+fun AppSnackbarHost(
+    hostState: SnackbarHostState,
+    modifier: Modifier = Modifier
+) {
+    SnackbarHost(hostState = hostState, modifier = modifier) { data ->
+        Snackbar(
+            modifier = Modifier.padding(16.dp),
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            actionContentColor = MaterialTheme.colorScheme.primary,
+            shape = RectangleShape
+        ) {
+            Text(
+                text = data.visuals.message,
+                fontFamily = bodyFontFamily,
+                fontSize = 18.sp
+            )
         }
     }
 }

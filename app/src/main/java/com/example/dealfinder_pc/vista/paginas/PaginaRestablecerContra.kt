@@ -1,6 +1,5 @@
 package com.example.dealfinder_pc.vista.paginas
 
-import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -9,12 +8,14 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.dealfinder_pc.ui.theme.DealFinder_PCTheme
 import com.example.dealfinder_pc.viewmodel.vm.RestablecerContraViewModel
 import com.example.dealfinder_pc.vista.misComponentes.TarjetaRestablecerContra
+import com.example.dealfinder_pc.vista.navegacion.LocalSnackbarHostState
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 
 @Composable
 fun PaginaRestablecerContra(
@@ -24,7 +25,8 @@ fun PaginaRestablecerContra(
     viewModel: RestablecerContraViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    val contexto = LocalContext.current
+    val snackbarHostState = LocalSnackbarHostState.current
+    val coroutineScope = rememberCoroutineScope()
 
     Box(
         modifier = modifier
@@ -44,7 +46,9 @@ fun PaginaRestablecerContra(
                 viewModel.restablecerContrasena(
                     correoAsociado = correoAsociado,
                     onSuccess = {
-                        Toast.makeText(contexto, "Contraseña cambiada exitosamente", Toast.LENGTH_SHORT).show()
+                        coroutineScope.launch {
+                            snackbarHostState.showSnackbar("Contraseña cambiada exitosamente")
+                        }
                         onNavigateToLogin()
                     }
                 )

@@ -7,14 +7,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.platform.LocalContext
-import android.widget.Toast
 import com.example.dealfinder_pc.ui.theme.DealFinder_PCTheme
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.dealfinder_pc.viewmodel.vm.RecuperarContraViewModel
 import com.example.dealfinder_pc.vista.misComponentes.RecuperarContrasenha
+import com.example.dealfinder_pc.vista.navegacion.LocalSnackbarHostState
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 
 @Composable
 fun PaginaRecuContra(
@@ -25,7 +26,8 @@ fun PaginaRecuContra(
     viewModel: RecuperarContraViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    val contexto = LocalContext.current
+    val snackbarHostState = LocalSnackbarHostState.current
+    val coroutineScope = rememberCoroutineScope()
 
     // Usamos el Box global para el fondo como en Login/Registro
     Box(
@@ -39,11 +41,9 @@ fun PaginaRecuContra(
             errorMessage = uiState.errorMessage,
             onEnviarClicked = { 
                 viewModel.enviarCorreoRecuperacion(onSuccess = {
-                    Toast.makeText(
-                        contexto, 
-                        "Si el correo es válido, te enviaremos un código.", 
-                        Toast.LENGTH_LONG
-                    ).show()
+                    coroutineScope.launch {
+                        snackbarHostState.showSnackbar("Si el correo es válido, te enviaremos un código.")
+                    }
                     onEmailSent()
                 })
             },

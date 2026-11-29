@@ -1,6 +1,5 @@
 package com.example.dealfinder_pc.vista.paginas
 
-import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,12 +11,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.dealfinder_pc.ui.theme.DealFinder_PCTheme
 import com.example.dealfinder_pc.viewmodel.vm.CuentaViewModel
 import com.example.dealfinder_pc.vista.misComponentes.PanelCuenta
+import com.example.dealfinder_pc.vista.navegacion.LocalSnackbarHostState
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 
 @Composable
 fun PaginaCuenta(
@@ -25,7 +26,8 @@ fun PaginaCuenta(
     modifier: Modifier = Modifier,
     viewModel: CuentaViewModel = viewModel()
 ) {
-    val contexto = LocalContext.current 
+    val snackbarHostState = LocalSnackbarHostState.current
+    val coroutineScope = rememberCoroutineScope()
     
     val uiState by viewModel.uiState.collectAsState()
     var inputCorreo by remember { mutableStateOf(uiState.correo) }
@@ -55,7 +57,9 @@ fun PaginaCuenta(
                 viewModel.cambiarCorreo(
                     nuevoCorreo = inputCorreo,
                     onSuccess = {
-                        Toast.makeText(contexto, "Correo actualizado con éxito", Toast.LENGTH_SHORT).show()
+                        coroutineScope.launch {
+                            snackbarHostState.showSnackbar("Correo actualizado con éxito")
+                        }
                     }
                 )
             },
@@ -65,7 +69,9 @@ fun PaginaCuenta(
                     nueva = inputContrasenhaNueva,
                     repeticion = inputRepeticion,
                     onSuccess = {
-                        Toast.makeText(contexto, "Contraseña cambiada", Toast.LENGTH_SHORT).show()
+                        coroutineScope.launch {
+                            snackbarHostState.showSnackbar("Contraseña cambiada")
+                        }
                         // Reseteamos campos
                         inputContrasenhaActual = ""
                         inputContrasenhaNueva = ""

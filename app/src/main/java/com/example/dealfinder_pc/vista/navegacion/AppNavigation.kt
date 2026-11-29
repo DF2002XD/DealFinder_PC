@@ -6,6 +6,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import com.example.dealfinder_pc.viewmodel.vm.OfertasViewModel
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -45,12 +50,21 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.dealfinder_pc.ui.theme.bodyFontFamily
 import com.example.dealfinder_pc.ui.theme.displayFontFamily
 import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.dealfinder_pc.viewmodel.vm.AppNavigationViewModel
 import com.example.dealfinder_pc.vista.misComponentes.TopAppBarNav
+import com.example.dealfinder_pc.vista.misComponentes.AppSnackbarHost
 import androidx.core.net.toUri
+
+val LocalSnackbarHostState = compositionLocalOf<SnackbarHostState> {
+    error("No SnackbarHostState provided")
+}
 
 @Composable
 fun AppNavigation(
@@ -87,9 +101,15 @@ fun AppNavigation(
         else -> 0
     }
 
-    Scaffold(
-        containerColor = Color(0xFF191636), // El fondo global
-        topBar = {
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    CompositionLocalProvider(LocalSnackbarHostState provides snackbarHostState) {
+        Scaffold(
+            containerColor = Color(0xFF191636), // El fondo global
+            snackbarHost = { 
+                AppSnackbarHost(hostState = snackbarHostState) 
+            },
+            topBar = {
             if (mostrarTopBar) {
                 TopAppBarNav(onBackClick = { navController.popBackStack() })
             }
@@ -225,6 +245,7 @@ fun AppNavigation(
             composable(DetallesOferta) { backStackEntry ->
                 val idOferta = backStackEntry.arguments?.getString("idOferta") ?: ""
                 val contexto = androidx.compose.ui.platform.LocalContext.current
+                val coroutineScope = rememberCoroutineScope()
                 PaginaDetalles(
                     idOferta = idOferta,
                     onVolver = { navController.popBackStack() }, // ESTO ERA LO QUE NO ESTABA BIEN PASADO
@@ -235,7 +256,9 @@ fun AppNavigation(
                                 ofertaTienda.urlEnlace.toUri())
                             contexto.startActivity(intent)
                         } else {
-                            android.widget.Toast.makeText(contexto, "Enlace no disponible", android.widget.Toast.LENGTH_SHORT).show()
+                            coroutineScope.launch {
+                                snackbarHostState.showSnackbar("Enlace no disponible")
+                            }
                         }
                     }
                 )
@@ -291,6 +314,7 @@ fun AppNavigation(
             }
         }
     }
+}
 }
 
 // Pantalla temporal para las rutas del menú que aún no estan hechas "Páginas"
