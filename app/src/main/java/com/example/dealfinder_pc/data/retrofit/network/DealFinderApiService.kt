@@ -45,13 +45,13 @@ interface DealFinderApiService {
     @GET("api/user/profile")
     suspend fun getUserProfile(): Response<UsuarioRespuestaDTO>
 
-    @PUT("api/user/preferences")
+    @PUT("api/user/profile")
     suspend fun updatePreferences(@Body request: ActualizarPerfilRequestDTO): Response<Unit>
 
-    @PUT("api/user/email")
-    suspend fun updateEmail(@Query("newEmail") email: String): Response<Unit>
+    @PUT("api/user/profile")
+    suspend fun updateEmail(@Body request: ActualizarPerfilRequestDTO): Response<Unit>
 
-    @PUT("api/user/password")
+    @PUT("api/user/profile/contrasena")
     suspend fun updatePassword(@Body request: CambiarContrasenaRequestDTO): Response<Unit>
 
     // --- OFERTAS (BFF que saca los datos de CheapShark) ---

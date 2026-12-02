@@ -30,7 +30,7 @@ fun PaginaCuenta(
     val coroutineScope = rememberCoroutineScope()
     
     val uiState by viewModel.uiState.collectAsState()
-    var inputCorreo by remember { mutableStateOf(uiState.correo) }
+    var inputCorreo by remember { mutableStateOf("") }
     var inputContrasenhaActual by remember { mutableStateOf("") }
     var inputContrasenhaNueva by remember { mutableStateOf("") }
     var inputRepeticion by remember { mutableStateOf("") }
@@ -60,6 +60,7 @@ fun PaginaCuenta(
                         coroutineScope.launch {
                             snackbarHostState.showSnackbar("Correo actualizado con éxito")
                         }
+                        inputCorreo = ""
                     }
                 )
             },

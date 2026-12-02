@@ -17,8 +17,8 @@ data class ActualizarPerfilRequestDTO(
 )
 
 data class CambiarContrasenaRequestDTO(
-    val antiguaContrasena: String,
-    val nuevaContrasena: String
+    val actual: String,
+    val nueva: String
 )
 
 data class TiendasRequestDTO(

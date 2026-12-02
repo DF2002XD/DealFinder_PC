@@ -40,12 +40,12 @@ class UsuarioApiRepo : IUsuarioApiRepo {
 
     override suspend fun cambiarCorreo(nuevoCorreo: String): Result<Unit> {
         return try {
-            val response = api.updateEmail(nuevoCorreo)
+            val request = ActualizarPerfilRequestDTO(correo = nuevoCorreo, moneda = null, avisosOfertas = null, tiendasPreferidas = null)
+            val response = api.updateEmail(request)
             if (response.isSuccessful) {
                 Result.success(Unit)
             } else {
-                println("Error en cambiarCorreo: Código ${response.code()}, Cuerpo: ${response.errorBody()?.string()}")
-                Result.failure(Exception("Error HTTP: ${response.code()}"))
+                Result.failure(Exception("Error al cambiar correo. Es posible que el correo ya esté en uso."))
             }
         } catch (e: Exception) {
             Result.failure(e)
@@ -59,8 +59,7 @@ class UsuarioApiRepo : IUsuarioApiRepo {
             if (response.isSuccessful) {
                 Result.success(Unit)
             } else {
-                println("Error en cambiarContrasenha: Código ${response.code()}, Cuerpo: ${response.errorBody()?.string()}")
-                Result.failure(Exception("Error HTTP: ${response.code()}"))
+                Result.failure(Exception("Error al cambiar contraseña. Comprueba que tu contraseña actual es correcta."))
             }
         } catch (e: Exception) {
             Result.failure(e)
