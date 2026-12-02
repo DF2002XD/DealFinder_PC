@@ -60,7 +60,11 @@ class AuthApiRepo : IAuthApiRepo {
             if (response.isSuccessful) {
                 Result.success(Unit)
             } else {
-                Result.failure(Exception("Error HTTP: ${response.code()}"))
+                if (response.code() == 400 || response.code() == 401 || response.code() == 404) {
+                    Result.failure(Exception("Código de recuperación inválido o caducado"))
+                } else {
+                    Result.failure(Exception("Error al conectar con el servidor (${response.code()})"))
+                }
             }
         } catch (e: Exception) {
             Result.failure(e)

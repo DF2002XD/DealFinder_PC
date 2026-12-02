@@ -135,7 +135,19 @@ fun AppSnackbarHost(
             containerColor = MaterialTheme.colorScheme.primaryContainer,
             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
             actionContentColor = MaterialTheme.colorScheme.primary,
-            shape = RectangleShape
+            shape = RectangleShape,
+            action = {
+                data.visuals.actionLabel?.let { actionLabel ->
+                    androidx.compose.material3.TextButton(onClick = { data.performAction() }) {
+                        Text(
+                            text = actionLabel,
+                            fontFamily = com.example.dealfinder_pc.ui.theme.displayFontFamily,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontSize = 12.sp
+                        )
+                    }
+                }
+            }
         ) {
             Text(
                 text = data.visuals.message,

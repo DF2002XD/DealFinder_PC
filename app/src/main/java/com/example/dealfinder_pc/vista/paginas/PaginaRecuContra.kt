@@ -13,9 +13,6 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.dealfinder_pc.viewmodel.vm.RecuperarContraViewModel
 import com.example.dealfinder_pc.vista.misComponentes.RecuperarContrasenha
-import com.example.dealfinder_pc.vista.navegacion.LocalSnackbarHostState
-import kotlinx.coroutines.launch
-import androidx.compose.runtime.rememberCoroutineScope
 
 @Composable
 fun PaginaRecuContra(
@@ -26,8 +23,6 @@ fun PaginaRecuContra(
     viewModel: RecuperarContraViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    val snackbarHostState = LocalSnackbarHostState.current
-    val coroutineScope = rememberCoroutineScope()
 
     // Usamos el Box global para el fondo como en Login/Registro
     Box(
@@ -41,9 +36,6 @@ fun PaginaRecuContra(
             errorMessage = uiState.errorMessage,
             onEnviarClicked = { 
                 viewModel.enviarCorreoRecuperacion(onSuccess = {
-                    coroutineScope.launch {
-                        snackbarHostState.showSnackbar("Si el correo es válido, te enviaremos un código.")
-                    }
                     onEmailSent()
                 })
             },

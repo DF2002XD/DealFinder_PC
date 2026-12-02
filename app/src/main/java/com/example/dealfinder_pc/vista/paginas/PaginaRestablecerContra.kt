@@ -9,6 +9,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material3.SnackbarDuration
+import com.example.dealfinder_pc.vista.navegacion.LocalSnackbarHostState
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.dealfinder_pc.ui.theme.DealFinder_PCTheme
 import com.example.dealfinder_pc.viewmodel.vm.RestablecerContraViewModel
@@ -27,6 +32,15 @@ fun PaginaRestablecerContra(
     val uiState by viewModel.uiState.collectAsState()
     val snackbarHostState = LocalSnackbarHostState.current
     val coroutineScope = rememberCoroutineScope()
+
+    // Mostramos el mensaje flotante al llegar a esta pantalla
+    LaunchedEffect(Unit) {
+        snackbarHostState.showSnackbar(
+            message = "Si el correo es válido, te enviaremos un código.",
+            actionLabel = "OK",
+            duration = SnackbarDuration.Indefinite
+        )
+    }
 
     Box(
         modifier = modifier
