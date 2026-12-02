@@ -3,7 +3,6 @@ package com.example.dealfinder_pc.data.retrofit.repo
 import com.example.dealfinder_pc.modelo.AuthRespuestaDTO
 import com.example.dealfinder_pc.modelo.LoginRequestDTO
 import com.example.dealfinder_pc.modelo.RegistroRequestDTO
-
 import com.example.dealfinder_pc.modelo.RestablecerRequestDTO
 
 interface IAuthApiRepo {

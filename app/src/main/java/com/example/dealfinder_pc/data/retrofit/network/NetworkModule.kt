@@ -5,7 +5,6 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
-
 import java.util.concurrent.TimeUnit
 
 /**
@@ -23,7 +22,7 @@ object NetworkModule {
     // private const val BASE_URL = "http://192.168.0.13:8080/"
 
     // Descomenta esta línea (y añade tu URL) cuando subas Spring Boot a Internet:
-    // private const val BASE_URL = "https://dealfinderpc-production.up.railway.app/"
+     // private const val BASE_URL = "https://dealfinderpc-production.up.railway.app/"
 
     // Interceptor que inyecta el token en la cabecera Authorization de cada petición HTTP
     private val authInterceptor = Interceptor { chain ->

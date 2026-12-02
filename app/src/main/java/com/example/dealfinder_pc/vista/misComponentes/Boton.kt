@@ -61,7 +61,7 @@ fun Boton(
     nombreTextoDirecto: String? = null,
     enabled: Boolean = true,
     isPrimary: Boolean = true,
-    isErrorAction: Boolean = false // NUEVO: Si es true, el botón será rojo con texto blanco
+    isErrorAction: Boolean = false, // NUEVO: Si es true, el botón será rojo con texto blanco
 ) {
     // isPrimary usa el amarillo retro (primary)
     // isErrorAction usa el rojo (error)
@@ -311,29 +311,29 @@ fun BotonRadio(
 @Composable
 fun BotonOpciones(
     textoRes: Int,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     valorVerde: String? = null,
     valorGris: String? = null,
-    mostrarFlecha: Boolean = true,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    mostrarFlecha: Boolean = true
 ) {
     val retroGreen = MaterialTheme.extraColors.success
 
     BaseOpcionMenu(onClick = onClick, modifier = modifier) {
         TextoSombra(textoRes)
         Row(verticalAlignment = Alignment.CenterVertically) {
-            if (valorVerde != null) {
+            valorVerde?.let {
                 Text(
-                    text = valorVerde,
+                    text = it,
                     fontFamily = displayFontFamily,
                     color = retroGreen,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold
                 )
             }
-            if (valorGris != null) {
+            valorGris?.let {
                 Text(
-                    text = valorGris,
+                    text = it,
                     fontFamily = bodyFontFamily,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 14.sp

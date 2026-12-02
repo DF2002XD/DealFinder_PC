@@ -53,8 +53,8 @@ fun ListaMonedas(
 fun ListaOfertas(
     ofertas: List<OfertaUIState>,
     onOfertaClick: (String) -> Unit,
-    onLoadMore: () -> Unit = {},
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onLoadMore: () -> Unit = {}
 ) {
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
 
@@ -68,8 +68,8 @@ fun ListaOfertas(
             // Cargamos más cuando falten menos de 20 elementos para llegar al final
             // Así garantizamos que Android dispare la petición al servidor MUCHO antes 
             // de que el usuario haya siquiera olido el fondo de la pantalla.
-            if (totalItems > 0) {
-                lastVisibleItem >= totalItems - 20
+            if (totalItems > 0 && lastVisibleItem >= (totalItems - 20)) {
+                true
             } else {
                 false
             }

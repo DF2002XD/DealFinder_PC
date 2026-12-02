@@ -6,14 +6,14 @@ data class UsuarioRespuestaDTO(
     val correo: String,
     val moneda: String,
     val avisosOfertas: Boolean,
-    val tiendasPreferidas: List<String>? = null
+    val tiendasPreferidas: List<String>? = null,
 )
 
 data class ActualizarPerfilRequestDTO(
     val correo: String?,
     val moneda: String?,
     val avisosOfertas: Boolean?,
-    val tiendasPreferidas: List<String>? = null
+    val tiendasPreferidas: List<String>? = null,
 )
 
 data class CambiarContrasenaRequestDTO(
@@ -21,6 +21,7 @@ data class CambiarContrasenaRequestDTO(
     val nueva: String
 )
 
-data class TiendasRequestDTO(
-    val tiendaIds: List<String>
-)
+// TODO: Para futuras features de sincronización, podría usarse TiendasRequestDTO.
+// data class TiendasRequestDTO(
+//     val tiendaIds: List<String>
+// )

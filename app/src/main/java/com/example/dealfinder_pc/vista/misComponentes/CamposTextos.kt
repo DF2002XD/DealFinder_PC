@@ -41,6 +41,7 @@ import com.example.dealfinder_pc.ui.theme.bodyFontFamily
  * @param esError Indica si el campo debe mostrarse en estado de error (por ejemplo, con bordes rojos).
  */
 @Composable
+@Suppress("DEPRECATION")
 fun CampoContrasenha(
     valor: String,
     onValorCambiado: (String) -> Unit,
@@ -91,7 +92,8 @@ fun CampoContrasenha(
             IconButton(onClick = { esVisible = !esVisible }) {
                 Icon(painter = icono, contentDescription = stringResource(id = descripcionRes))
             }
-        })
+        }
+    )
 }
 
 /**
@@ -105,6 +107,7 @@ fun CampoContrasenha(
  * @param esError Indica si el campo debe mostrarse en estado de error.
  */
 @Composable
+@Suppress("DEPRECATION")
 fun CampoContrasenhaSiempreVisible(
     valor: String,
     onValorCambiado: (String) -> Unit,

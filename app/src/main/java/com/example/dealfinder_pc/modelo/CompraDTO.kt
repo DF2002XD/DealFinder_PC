@@ -1,5 +1,7 @@
 package com.example.dealfinder_pc.modelo
 
+// TODO: Estructuras reservadas para futura implementación de compras.
+/*
 data class CompraRespuestaDTO(
     val id: Long,
     val gameId: String,
@@ -7,7 +9,7 @@ data class CompraRespuestaDTO(
     val tiendaId: String,
     val precio: Double,
     val moneda: String,
-    val fecha: String // Viene como cadena ISO (LocalDateTime)
+    val fecha: String, // Viene como cadena ISO (LocalDateTime)
 )
 
 data class CompraRequestDTO(
@@ -34,3 +36,4 @@ data class GastoMesDTO(
     val mes: Int,
     val gasto: Double
 )
+*/

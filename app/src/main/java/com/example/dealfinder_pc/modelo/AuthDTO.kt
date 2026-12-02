@@ -12,9 +12,10 @@ data class LoginRequestDTO(
     val mantenerSesion: Boolean
 )
 
-data class TokenRequestDTO(
-    val refreshToken: String
-)
+// TODO: Para un futuro refresco automático de sesión sin pedir clave.
+// data class TokenRequestDTO(
+//     val refreshToken: String
+// )
 
 data class RecuperarRequestDTO(
     val correo: String

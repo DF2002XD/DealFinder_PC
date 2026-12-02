@@ -33,10 +33,10 @@ fun PanelOfertas(
     textoFiltroActivo: String, // Ej: "Todas las ofertas · mejor oferta primero"
     ofertas: List<OfertaUIState>,
     onOfertaClick: (String) -> Unit,
+    modifier: Modifier = Modifier,
     onLoadMore: () -> Unit = {},
     isLoading: Boolean = false,
-    errorMessage: String? = null,
-    modifier: Modifier = Modifier
+    errorMessage: String? = null
 ) {
     Column(
         modifier = modifier
@@ -121,9 +121,9 @@ fun PanelOfertas(
             }
         }
 
-        if (errorMessage != null) {
+        errorMessage?.let {
             Text(
-                text = "No se pudieron cargar todas las ofertas: $errorMessage",
+                text = "No se pudieron cargar todas las ofertas: $it",
                 fontFamily = bodyFontFamily,
                 color = MaterialTheme.colorScheme.error,
                 fontSize = 14.sp,
