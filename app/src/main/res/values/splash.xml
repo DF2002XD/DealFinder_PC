@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pantalla de inicio del sistema: fondo violeta y el icono del mando, sin parpadeo blanco.
+         Si el tema de la aplicación no se llama Theme.DealFInder_PC, cambia postSplashScreenTheme. -->
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#1B1038</item>
+        <!-- Hacemos el icono nativo transparente para evitar el recorte circular forzado de Android 12 -->
+        <item name="windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+        <item name="postSplashScreenTheme">@style/Theme.DealFInder_PC</item>
+    </style>
+</resources>

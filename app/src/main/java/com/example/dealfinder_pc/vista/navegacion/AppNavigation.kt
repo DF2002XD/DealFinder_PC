@@ -85,9 +85,14 @@ fun AppNavigation(
     // Conectamos el estado de navegación REAL del ViewModel
     val uiState by appViewModel.uiState.collectAsState()
 
-    // Si aún está comprobando si el usuario tiene sesión guardada, podríamos mostrar un Splash
-    if (uiState.isCheckUserSession) {
-        // En el futuro: Splash Screen o loader aquí
+    // Estado local para saber si la animación del splash screen ya terminó
+    val splashTerminado = remember { androidx.compose.runtime.mutableStateOf(false) }
+
+    // Si aún está comprobando la sesión O el splash no ha terminado su animación, mostramos el Splash
+    if (!splashTerminado.value || uiState.isCheckUserSession) {
+        com.example.dealfinder_pc.ui.splash.SplashScreen(
+            onFinished = { splashTerminado.value = true }
+        )
         return
     }
 
