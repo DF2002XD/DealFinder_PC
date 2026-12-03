@@ -16,6 +16,15 @@ import com.example.dealfinder_pc.ui.theme.DealFinder_PCTheme
 import com.example.dealfinder_pc.viewmodel.vm.FiltrosViewModel
 import com.example.dealfinder_pc.vista.misComponentes.PanelFiltros
 
+/**
+ * Pantalla que permite al usuario configurar los filtros de búsqueda para las ofertas de juegos.
+ * Incluye filtros por precio máximo, juegos gratuitos, juegos en oferta, tiendas y orden de resultados.
+ *
+ * @param onNavigateBack Callback que se invoca al aplicar los filtros para regresar a la pantalla anterior. Recibe los parámetros configurados: precio máximo, solo gratis, solo oferta, orden y tiendas.
+ * @param modifier Modificador opcional para el contenedor principal.
+ * @param viewModel El [FiltrosViewModel] encargado de manejar y guardar el estado de los filtros.
+ * @param ofertasUiState El estado actual de las ofertas para inicializar los controles de filtro con los valores ya aplicados.
+ */
 @Composable
 fun PaginaFiltro(
     onNavigateBack: (String, Boolean, Boolean, String, List<String>) -> Unit, // Para volver a Ofertas al darle a Aplicar

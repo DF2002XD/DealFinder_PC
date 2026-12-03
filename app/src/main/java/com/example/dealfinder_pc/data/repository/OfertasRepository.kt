@@ -8,12 +8,29 @@ import com.example.dealfinder_pc.data.Tienda
 import com.example.dealfinder_pc.data.retrofit.repo.IOfertasApiRepo
 import com.example.dealfinder_pc.data.retrofit.repo.OfertasApiRepo
 
+/**
+ * Implementación del repositorio de ofertas y juegos.
+ * Transforma los DTOs en modelos de dominio y aplica caché a ciertos datos como la lista de tiendas.
+ *
+ * @param apiRepo Repositorio de la API para acceder a las ofertas y catálogos.
+ */
 class OfertasRepository(
     private val apiRepo: IOfertasApiRepo = OfertasApiRepo()
 ) : IOfertasRepository {
 
     private var tiendasCached: List<Tienda>? = null
 
+    /**
+     * Pide una página de ofertas de la API basándose en los filtros pasados y lo mapea al dominio [PaginaOferta].
+     *
+     * @param query Búsqueda de texto (opcional).
+     * @param maxPrice Precio máximo (opcional).
+     * @param onSale Filtro para mostrar solo juegos en oferta (opcional).
+     * @param sortBy Campo por el que ordenar los resultados (opcional).
+     * @param storeIds Lista de tiendas separada por comas para filtrar las ofertas (opcional).
+     * @param page Página de resultados que se desea descargar (por defecto 0).
+     * @return Result conteniendo la página de ofertas obtenida o una excepción.
+     */
     override suspend fun obtenerOfertas(query: String?, maxPrice: Double?, onSale: Boolean?, sortBy: String?, storeIds: String?, page: Int): Result<PaginaOferta> {
         val result = apiRepo.obtenerOfertas(query, maxPrice, onSale, sortBy, storeIds, page)
         return if (result.isSuccess) {
@@ -36,6 +53,12 @@ class OfertasRepository(
         }
     }
 
+    /**
+     * Obtiene todos los detalles ampliados (incluyendo precios en todas las tiendas) de un juego en particular.
+     *
+     * @param gameID Identificador del juego (ej: de la base de datos o de CheapShark).
+     * @return Result que contiene el modelo [DetallesJuego] con la información recopilada del servidor.
+     */
     override suspend fun obtenerDetallesJuego(gameID: String): Result<DetallesJuego> {
         val result = apiRepo.obtenerDetallesJuego(gameID)
         return if (result.isSuccess) {
@@ -71,6 +94,12 @@ class OfertasRepository(
         }
     }
 
+    /**
+     * Descarga la lista de tiendas activas desde el servidor y las mapea al dominio.
+     * Guarda la lista localmente en caché para evitar llamadas reduntantes, ya que rara vez cambia.
+     *
+     * @return Result con la lista de objetos [Tienda] disponibles.
+     */
     override suspend fun obtenerTiendas(): Result<List<Tienda>> {
         tiendasCached?.let { return Result.success(it) }
 

@@ -16,6 +16,14 @@ import com.example.dealfinder_pc.viewmodel.uistate.DeseoUIState
 /**
  * Componente que representa la vista completa de la Lista de Deseos,
  * sin incluir la barra de navegación inferior.
+ * Muestra un resumen y la lista de juegos agregados.
+ *
+ * @param juegosEnDeseos Lista de objetos [DeseoUIState] que representan los juegos guardados.
+ * @param resumenTexto Texto de resumen de la lista (ej: "3 juegos · aprox. $52.44").
+ * @param onDeseoClick Callback invocado al hacer clic sobre un juego para ver sus detalles.
+ * @param onBotonComprarClick Callback invocado al hacer clic en el botón de comprar un juego.
+ * @param onEliminarClick Callback invocado para eliminar un juego de la lista.
+ * @param modifier Modificador para el contenedor principal.
  */
 @Composable
 fun TarjetaDeseos(

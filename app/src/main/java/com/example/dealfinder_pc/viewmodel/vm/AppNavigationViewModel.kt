@@ -11,6 +11,10 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
 
+/**
+ * ViewModel que determina la ruta de navegación inicial cuando se lanza la aplicación.
+ * Revisa el almacenamiento local (SharedPreferences) para confirmar si existe una sesión activa.
+ */
 class AppNavigationViewModel : ViewModel() {
 
     private val _uiState = MutableStateFlow(AppNavigationUIState())
@@ -20,6 +24,10 @@ class AppNavigationViewModel : ViewModel() {
         comprobarSesion()
     }
 
+    /**
+     * Verifica la existencia de un token de inicio de sesión guardado.
+     * Incluye un pequeño retraso de rediseño (delay) para ocultar las transiciones iniciales.
+     */
     private fun comprobarSesion() {
         viewModelScope.launch {
             _uiState.update { it.copy(isCheckUserSession = true) }

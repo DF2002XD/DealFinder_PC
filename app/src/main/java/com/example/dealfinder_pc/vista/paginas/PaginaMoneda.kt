@@ -17,6 +17,13 @@ import com.example.dealfinder_pc.vista.navegacion.LocalSnackbarHostState
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.rememberCoroutineScope
 
+/**
+ * Pantalla para la selección de la moneda de preferencia del usuario.
+ * Muestra una lista de monedas disponibles y permite guardar la selección.
+ *
+ * @param modifier Modificador opcional para personalizar el diseño del contenedor.
+ * @param viewModel El [MonedaViewModel] que maneja la lógica de selección y persistencia de la moneda.
+ */
 @Composable
 fun PaginaMoneda(
     modifier: Modifier = Modifier,

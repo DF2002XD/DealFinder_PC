@@ -30,6 +30,13 @@ import com.example.dealfinder_pc.ui.theme.DealFinder_PCTheme
 import com.example.dealfinder_pc.ui.theme.bodyFontFamily
 
 
+/**
+ * Barra superior de la aplicación que incluye un botón de regreso.
+ * Suele mostrarse en pantallas de detalle, filtros, etc.
+ *
+ * @param onBackClick Callback que se invoca al pulsar el botón de volver.
+ * @param modifier Modificador para el diseño de la barra.
+ */
 @Composable
 fun TopAppBarNav(
     onBackClick: () -> Unit,
@@ -53,6 +60,14 @@ fun TopAppBarNav(
 }
 
 
+/**
+ * Barra de navegación inferior de la aplicación.
+ * Muestra pestañas para las secciones principales (Ofertas, Lista, Presupuesto, Perfil).
+ *
+ * @param pestanhaSeleccionada Índice de la pestaña actualmente activa (0 a 3).
+ * @param onPestanhaClick Callback invocado al hacer clic en una pestaña, pasando su índice.
+ * @param modifier Modificador para el contenedor de la barra.
+ */
 @Composable
 fun BottomAppBarNav(
     pestanhaSeleccionada: Int,
@@ -124,6 +139,13 @@ fun BottomAppBarNav(
     }
 }
 
+/**
+ * Componente base para alojar y mostrar Snackbars (mensajes emergentes) en la app.
+ * Configura los colores, fuentes y el diseño de la acción para adaptarse al tema.
+ *
+ * @param hostState Estado que gestiona qué Snackbar se muestra actualmente.
+ * @param modifier Modificador para la posición y tamaño del host de Snackbars.
+ */
 @Composable
 fun AppSnackbarHost(
     hostState: SnackbarHostState,
@@ -173,6 +195,17 @@ fun BottomAppBarNavPreview() {
         BottomAppBarNav(
             pestanhaSeleccionada = 0, // "OFERTAS" seleccionada
             onPestanhaClick = {}
+        )
+    }
+}
+
+@Preview
+@Composable
+fun AppSnackbarHostPreview() {
+    DealFinder_PCTheme {
+        AppSnackbarHost(
+            hostState = SnackbarHostState(),
+            modifier = Modifier.padding(16.dp)
         )
     }
 }

@@ -14,12 +14,14 @@ import com.example.dealfinder_pc.viewmodel.uistate.OfertaTiendaUIState
 import com.example.dealfinder_pc.vista.misComponentes.PanelDetalles
 
 /**
- * Página principal para mostrar los detalles de un juego y sus ofertas en diferentes tiendas.
+ * Pantalla que muestra los detalles detallados de un juego y sus ofertas en diversas tiendas.
+ * Incluye información como el precio mínimo histórico, imagen de portada y opciones para agregar a deseos.
  *
- * @param idOferta ID del juego o de la oferta recibido por navegación.
- * @param onVolver Callback para navegar hacia atrás (si decides agregar un TopBar luego).
- * @param onTiendaClick Callback ejecutado al pulsar sobre la fila de una tienda.
- * @param modifier Modificador opcional.
+ * @param idOferta Identificador único del juego o de la oferta a consultar.
+ * @param modifier Modificador opcional para personalizar el diseño.
+ * @param onVolver Callback ejecutado al presionar un botón de volver (en caso de haber TopBar).
+ * @param onTiendaClick Callback que se dispara al pulsar sobre una oferta específica en una tienda. Recibe el estado de la oferta seleccionada.
+ * @param viewModel El [DetallesViewModel] encargado de cargar la información del juego.
  */
 @Composable
 fun PaginaDetalles(

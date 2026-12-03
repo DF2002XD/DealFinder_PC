@@ -14,6 +14,16 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.dealfinder_pc.viewmodel.vm.RecuperarContraViewModel
 import com.example.dealfinder_pc.vista.misComponentes.RecuperarContrasenha
 
+/**
+ * Pantalla para iniciar el proceso de recuperación de contraseña.
+ * Permite al usuario ingresar su correo electrónico para solicitar un código o enlace de recuperación.
+ *
+ * @param onNavigateBack Callback ejecutado al presionar el botón de regresar (por ejemplo, para volver al login).
+ * @param onEmailSent Callback que se ejecuta cuando la solicitud de envío de correo finaliza correctamente.
+ * @param desdeCuenta Booleano que indica si se accedió a esta pantalla desde el panel de gestión de la cuenta en lugar del login.
+ * @param modifier Modificador opcional para el contenedor de la interfaz.
+ * @param viewModel El [RecuperarContraViewModel] encargado de la lógica de recuperación de contraseña.
+ */
 @Composable
 fun PaginaRecuContra(
     onNavigateBack: () -> Unit, // Para cuando pulsa "Volver"

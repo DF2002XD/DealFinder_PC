@@ -161,6 +161,19 @@ fun TarjetaOferta(
     }
 }
 
+/**
+ * Tarjeta de un juego guardado en la lista de deseos del usuario.
+ * Muestra la miniatura, título, el mejor precio actual y opciones rápidas para marcar como "Comprado" o "Eliminar".
+ *
+ * @param titulo Título del juego (truncado a 1 línea).
+ * @param precio Precio referencial a mostrar, destacado en color verde.
+ * @param urlImagen URL o ruta para cargar la imagen en el contenedor izquierdo.
+ * @param textoBoton Texto a mostrar dentro del botón (ej. "COMPRADO").
+ * @param onClick Acción al pulsar sobre el área general de la tarjeta (normalmente, ir a detalles).
+ * @param onBotonClick Acción al pulsar directamente sobre el botón de texto.
+ * @param onEliminarClick Acción al pulsar en el icono de papelera (icono Delete).
+ * @param modifier Modificador opcional para cambiar tamaño, estilo y márgenes de la fila principal.
+ */
 @Composable
 fun TarjetaDeseo(
     titulo: String,
@@ -268,6 +281,13 @@ fun TarjetaDeseo(
     }
 }
 
+/**
+ * Tarjeta rectangular sencilla para mostrar un breve resumen del perfil del usuario (avatar, nombre, correo).
+ * Presenta un diseño pixelado donde el nombre genera un sutil efecto de sombreado de 1dp.
+ *
+ * @param nombre Alias o nombre del usuario, mostrado en mayúsculas y fuente pixelada.
+ * @param correo Correo electrónico del usuario, dibujado debajo del nombre.
+ */
 @Composable
 fun TarjetaPerfil(
     nombre: String,
@@ -377,8 +397,11 @@ fun TarjetaPerfilPreview() {
 
 
 /**
- * Componente para dibujar la barra de cada tienda.
- * Maneja automáticamente los bordes verdes y etiquetas si es la "Mejor Oferta".
+ * Componente para dibujar la barra individual de cada tienda dentro de los detalles de un juego.
+ * Maneja automáticamente los bordes verdes y etiquetas promocionales si es catalogada como la "Mejor Oferta".
+ *
+ * @param oferta Estado [OfertaTiendaUIState] con los datos de esta tienda específica (nombre, logo, descuento).
+ * @param onClick Acción al pulsar sobre esta fila (ej. redireccionar a la web de la tienda).
  */
 @Composable
 fun FilaTiendaDetalle(
@@ -440,6 +463,22 @@ fun FilaTiendaDetalle(
             fontFamily = displayFontFamily,
             color = colorPrecio,
             fontSize = 14.sp
+        )
+    }
+}
+
+@Preview
+@Composable
+fun FilaTiendaDetallePreview() {
+    DealFinder_PCTheme {
+        FilaTiendaDetalle(
+            oferta = OfertaTiendaUIState(
+                nombreTienda = "Steam",
+                precio = "$19.99",
+                descuentoTexto = "-50%",
+                esLaMejor = true
+            ),
+            onClick = {}
         )
     }
 }

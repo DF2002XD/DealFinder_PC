@@ -1,5 +1,10 @@
 package com.example.dealfinder_pc.modelo
 
+/**
+ * Reservado para la futura implementación de compras (gastos y seguimiento).
+ * Contiene modelos orientados a registrar cuánto dinero ha gastado el usuario
+ * en juegos que ha mercado como comprados.
+ */
 // TODO: Estructuras reservadas para futura implementación de compras.
 /*
 data class CompraRespuestaDTO(

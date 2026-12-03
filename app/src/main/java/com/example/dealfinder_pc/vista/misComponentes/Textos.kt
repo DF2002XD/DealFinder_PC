@@ -222,3 +222,15 @@ fun TextoSombraPreview() {
         TextoSombra(textoRes = com.example.dealfinder_pc.R.plurals.lista_resumen)
     }
 }
+
+@Preview
+@Composable
+fun FilaInformacionPrecioPreview() {
+    DealFinder_PCTheme {
+        FilaInformacionPrecio(
+            etiqueta = "Total estimado",
+            precio = "$49.99",
+            colorPrecio = MaterialTheme.colorScheme.primary
+        )
+    }
+}

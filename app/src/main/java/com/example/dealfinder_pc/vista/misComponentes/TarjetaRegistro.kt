@@ -23,6 +23,22 @@ import com.example.dealfinder_pc.ui.theme.DealFinder_PCTheme
 import com.example.dealfinder_pc.ui.theme.bodyFontFamily
 import com.example.dealfinder_pc.ui.theme.displayFontFamily
 
+/**
+ * Componente visual de la pantalla de registro.
+ * Incluye los campos para introducir usuario, correo y contraseñas.
+ *
+ * @param usuario Valor actual del campo de nombre de usuario.
+ * @param onUsuarioChange Callback para actualizar el nombre de usuario.
+ * @param correo Valor actual del campo de correo electrónico.
+ * @param onCorreoChange Callback para actualizar el correo.
+ * @param contrasenha Valor actual del campo de contraseña.
+ * @param onContrasenhaChange Callback para actualizar la contraseña.
+ * @param repeticion Valor actual del campo de repetir contraseña.
+ * @param onRepeticionChange Callback para actualizar la repetición de la contraseña.
+ * @param errorMessage Mensaje de error a mostrar si el registro falla (ej. contraseñas no coinciden).
+ * @param onRegistroClicked Callback invocado al hacer clic en el botón de registro.
+ * @param onNavigateToLogin Callback para navegar a la pantalla de inicio de sesión si el usuario ya tiene cuenta.
+ */
 @Composable
 fun Registro(
     usuario: String,

@@ -14,6 +14,12 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
 
+/**
+ * ViewModel central de la aplicación que gestiona la carga, búsqueda y filtrado general de la lista de ofertas de juegos.
+ * Administra el estado de UI (OfertasUIState) y la lógica de paginación (scroll infinito) a través del repositorio.
+ * 
+ * @property repository Repositorio encargado de obtener ofertas y listado de tiendas de la API.
+ */
 class OfertasViewModel(
     private val repository: IOfertasRepository = OfertasRepository()
 ) : ViewModel() {
@@ -38,6 +44,10 @@ class OfertasViewModel(
         cargarOfertasYTiendas()
     }
 
+    /**
+     * Carga inicialmente el listado de tiendas (para mapear nombres a IDs) 
+     * y luego inicia la carga de la primera página de ofertas general.
+     */
     private fun cargarOfertasYTiendas() {
         viewModelScope.launch {
             val result = repository.obtenerTiendas()
@@ -49,6 +59,9 @@ class OfertasViewModel(
         }
     }
     
+    /**
+     * Recarga los datos iniciales solo si la lista actual de ofertas se encuentra vacía.
+     */
     fun recargarDatos() {
         if (todasLasOfertas.isEmpty()) {
             cargarOfertas()
@@ -57,12 +70,20 @@ class OfertasViewModel(
 
     private var cargarJob: kotlinx.coroutines.Job? = null
 
+    /**
+     * Solicita la carga de la siguiente página de ofertas (paginación),
+     * siempre que no se esté cargando ya una página y existan más por descargar.
+     */
     fun cargarMasOfertas() {
         if (!isCargandoPagina && hayMasPaginas) {
             cargarOfertas(isLoadMore = true)
         }
     }
 
+    /**
+     * Lógica interna para pedir un bloque de ofertas al repositorio, soportando paginación.
+     * @param isLoadMore Si es true, añade los datos de la nueva página a la lista existente.
+     */
     private fun cargarOfertas(isLoadMore: Boolean = false) {
         if (isCargandoPagina) return
         if (isLoadMore && !hayMasPaginas) return
@@ -108,6 +129,11 @@ class OfertasViewModel(
         }
     }
 
+    /**
+     * Realiza una búsqueda de texto por nombre del juego o título.
+     * Cancela búsquedas anteriores pendientes para hacer un 'debounce' de 500ms al teclear.
+     * @param texto El texto a buscar ingresado en la UI.
+     */
     fun buscarJuego(texto: String) {
         _uiState.update { it.copy(busquedaActual = texto) }
 
@@ -123,6 +149,14 @@ class OfertasViewModel(
         }
     }
 
+    /**
+     * Aplica los filtros indicados y reinicia la paginación y el listado visual para obtener resultados acorde a las opciones.
+     * @param precioMaximoStr Precio máximo en formato texto.
+     * @param soloGratis Flag `true` si únicamente se muestran los gratuitos.
+     * @param soloEnOferta Flag `true` para los que tienen porcentaje de descuento.
+     * @param ordenSeleccionado Criterio de orden (ej: "MAYOR PRECIO").
+     * @param tiendasSeleccionadas Listado de tiendas a considerar en la consulta.
+     */
     fun aplicarFiltros(precioMaximoStr: String, soloGratis: Boolean, soloEnOferta: Boolean, ordenSeleccionado: String, tiendasSeleccionadas: List<String>) {
         val maxPrice = if (soloGratis) {
             0.0
@@ -184,6 +218,10 @@ class OfertasViewModel(
         }
     }
 
+    /**
+     * Función auxiliar para limpiar la memoria de las ofertas actuales (vaciar la lista),
+     * resetear el estado de la paginación e invocar a la carga de la primera página.
+     */
     private fun reiniciarYCargar() {
         paginaActual = 0
         hayMasPaginas = true

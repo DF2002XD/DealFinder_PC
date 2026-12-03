@@ -20,6 +20,15 @@ import com.example.dealfinder_pc.viewmodel.uistate.MonedaUIState
 import com.example.dealfinder_pc.viewmodel.uistate.OfertaTiendaUIState
 import com.example.dealfinder_pc.viewmodel.uistate.OfertaUIState
 
+/**
+ * Muestra una lista vertical (LazyColumn) de monedas disponibles para configurar en el perfil del usuario.
+ * Cada elemento se dibuja como un [BotonRadio].
+ *
+ * @param monedasDisponibles Lista de modelos [MonedaUIState] con el nombre y código de las divisas.
+ * @param monedaActual Código de la moneda actualmente configurada por el usuario (ej. "EUR").
+ * @param onMonedaSeleccionada Callback ejecutado cuando el usuario elige una nueva moneda. Devuelve el código de la moneda seleccionada.
+ * @param modifier Modificador opcional para personalizar el diseño del contenedor.
+ */
 @Composable
 fun ListaMonedas(
     monedasDisponibles: List<MonedaUIState>,
@@ -137,6 +146,15 @@ fun ListaDeseos(
     }
 }
 
+/**
+ * Muestra una lista vertical (LazyColumn) con las tiendas de videojuegos disponibles.
+ * Permite marcar o desmarcar cada tienda usando el componente [BotonCheckboxTexto].
+ *
+ * @param tiendasDisponibles Lista de nombres de todas las tiendas (ej. "Steam", "Epic Games Store").
+ * @param tiendasSeleccionadas Lista de nombres de las tiendas que el usuario ya ha marcado como preferidas.
+ * @param onTiendaToggle Callback ejecutado cuando el usuario toca una tienda. Devuelve el nombre de la tienda para que el ViewModel añada o quite de la lista.
+ * @param modifier Modificador opcional para personalizar el diseño del contenedor.
+ */
 @Composable
 fun ListaTiendas(
     tiendasDisponibles: List<String>,
@@ -159,6 +177,16 @@ fun ListaTiendas(
 }
 
 
+/**
+ * Muestra una lista vertical (LazyColumn) de todas las tiendas que tienen en oferta un juego específico.
+ * Se utiliza dentro de la pantalla de detalles de un juego, e incluye un `headerContent` para
+ * renderizar la cabecera del juego justo por encima de los resultados de las tiendas.
+ *
+ * @param ofertasEnTiendas Lista de objetos [OfertaTiendaUIState] con el desglose de precios por tienda.
+ * @param onTiendaClick Callback ejecutado al pulsar en una tienda. Devuelve el estado completo de esa oferta en esa tienda.
+ * @param modifier Modificador opcional para personalizar el contenedor.
+ * @param headerContent Composable lambda que se dibuja como el primer elemento de la lista (ej. el póster y título del juego).
+ */
 @Composable
 fun ListaOfertasTiendas(
     ofertasEnTiendas: List<OfertaTiendaUIState>,
@@ -240,6 +268,50 @@ fun ListaDeseosPreview() {
                 textoRes = R.string.lista_nota,
                 modifier = Modifier.padding(16.dp)
             )
+        }
+    }
+}
+
+@Preview
+@Composable
+fun ListaMonedasPreview() {
+    DealFinder_PCTheme {
+        ListaMonedas(
+            monedasDisponibles = listOf(
+                MonedaUIState("Dólar Estadounidense", "USD"),
+                MonedaUIState("Euro", "EUR")
+            ),
+            monedaActual = "USD",
+            onMonedaSeleccionada = {}
+        )
+    }
+}
+
+@Preview
+@Composable
+fun ListaTiendasPreview() {
+    DealFinder_PCTheme {
+        ListaTiendas(
+            tiendasDisponibles = listOf("Steam", "Epic Games", "GOG"),
+            tiendasSeleccionadas = listOf("Steam"),
+            onTiendaToggle = {}
+        )
+    }
+}
+
+@Preview
+@Composable
+fun ListaOfertasTiendasPreview() {
+    DealFinder_PCTheme {
+        ListaOfertasTiendas(
+            ofertasEnTiendas = listOf(
+                OfertaTiendaUIState("Steam", "$9.99", "-50%", true),
+                OfertaTiendaUIState("Epic Games", "$8.99", "-55%", false)
+            ),
+            onTiendaClick = {},
+            modifier = Modifier
+        ) {
+            androidx.compose.material3.Text("Elemento adicional en la lista")
         }
     }
 }

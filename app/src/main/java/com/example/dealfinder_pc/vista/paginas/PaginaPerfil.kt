@@ -15,6 +15,18 @@ import com.example.dealfinder_pc.ui.theme.DealFinder_PCTheme
 import com.example.dealfinder_pc.viewmodel.vm.PerfilViewModel
 import com.example.dealfinder_pc.vista.misComponentes.TarjetaPerfil
 
+/**
+ * Pantalla que muestra el perfil del usuario con opciones para navegar a diferentes ajustes.
+ * Incluye acceso a la gestión de cuenta, presupuesto, moneda, tiendas favoritas, así como la opción de activar avisos y cerrar sesión.
+ *
+ * @param onNavigateToCuenta Callback para navegar a la pantalla de configuración de cuenta.
+ * @param onNavigateToPresupuesto Callback para navegar a la pantalla de configuración de presupuesto.
+ * @param onNavigateToMoneda Callback para navegar a la pantalla de selección de moneda.
+ * @param onNavigateToTiendas Callback para navegar a la pantalla de selección de tiendas favoritas.
+ * @param onCerrarSesionClick Callback que se ejecuta al presionar el botón de cerrar sesión.
+ * @param modifier Modificador opcional para el diseño de la pantalla.
+ * @param viewModel El [PerfilViewModel] encargado de cargar y actualizar los datos del perfil del usuario.
+ */
 @Composable
 fun PaginaPerfil(
     onNavigateToCuenta: () -> Unit,

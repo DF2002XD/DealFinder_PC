@@ -7,10 +7,23 @@ import com.example.dealfinder_pc.data.retrofit.repo.IAuthApiRepo
 import com.example.dealfinder_pc.modelo.LoginRequestDTO
 import com.example.dealfinder_pc.modelo.RegistroRequestDTO
 
+/**
+ * Implementación del repositorio de autenticación.
+ * Gestiona la comunicación con la API y el almacenamiento local del token.
+ *
+ * @param apiRepo Repositorio de la API para delegar las llamadas de red.
+ */
 class AuthRepository(
     private val apiRepo: IAuthApiRepo = AuthApiRepo()
 ) : IAuthRepository {
 
+    /**
+     * Inicia sesión llamando a la API y almacena el token si tiene éxito.
+     * También lo guarda en disco si el usuario seleccionó "Mantener sesión".
+     *
+     * @param request Datos del usuario para el inicio de sesión.
+     * @return Result con el [Usuario] autenticado si la operación fue exitosa.
+     */
     override suspend fun iniciarSesion(request: LoginRequestDTO): Result<Usuario> {
         val result = apiRepo.iniciarSesion(request)
         return if (result.isSuccess) {
@@ -47,6 +60,12 @@ class AuthRepository(
         }
     }
 
+    /**
+     * Registra un nuevo usuario en la API y almacena el token de sesión.
+     *
+     * @param request Datos necesarios para crear la cuenta.
+     * @return Result con el [Usuario] creado si el registro fue exitoso.
+     */
     override suspend fun registrarUsuario(request: RegistroRequestDTO): Result<Usuario> {
         val result = apiRepo.registrarUsuario(request)
         return if (result.isSuccess) {
@@ -75,14 +94,31 @@ class AuthRepository(
         }
     }
 
+    /**
+     * Solicita a la API enviar un correo de recuperación al usuario.
+     *
+     * @param email Correo electrónico asociado a la cuenta.
+     * @return Result indicando si el correo se envió correctamente.
+     */
     override suspend fun recuperarContrasenha(email: String): Result<Unit> {
         return apiRepo.recuperarContrasenha(email)
     }
 
+    /**
+     * Restablece la contraseña utilizando el código de seguridad recibido por correo.
+     *
+     * @param request DTO con el código de recuperación y la nueva contraseña.
+     * @return Result indicando el éxito o fracaso de la operación.
+     */
     override suspend fun restablecerContrasenha(request: com.example.dealfinder_pc.modelo.RestablecerRequestDTO): Result<Unit> {
         return apiRepo.restablecerContrasenha(request)
     }
 
+    /**
+     * Cierra la sesión activa. Elimina el token almacenado tanto en memoria RAM como en XML local.
+     *
+     * @return Result que indica el éxito de la operación.
+     */
     override suspend fun cerrarSesion(): Result<Unit> {
         // Borramos el token de la memoria local y de SharedPreferences
         NetworkModule.authToken = null

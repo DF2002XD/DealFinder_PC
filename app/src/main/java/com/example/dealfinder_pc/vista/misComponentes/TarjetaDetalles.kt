@@ -29,6 +29,22 @@ import com.example.dealfinder_pc.ui.theme.displayFontFamily
 import com.example.dealfinder_pc.ui.theme.extraColors
 import com.example.dealfinder_pc.viewmodel.uistate.OfertaTiendaUIState
 
+/**
+ * Panel que muestra la información detallada de un juego en oferta.
+ * Incluye la imagen de portada, información sobre precios (mínimo histórico, precio normal),
+ * una lista de tiendas donde está disponible y la opción para agregarlo/eliminarlo de la lista de deseos.
+ *
+ * @param tituloJuego Nombre del juego seleccionado.
+ * @param urlImagen URL de la imagen de portada del juego.
+ * @param minimoHistoricoInfo Información de fecha u otros datos sobre el precio mínimo histórico.
+ * @param precioMinimoHistorico Valor del precio mínimo histórico registrado.
+ * @param precioNormal Precio normal (sin descuento) del juego.
+ * @param ofertasEnTiendas Lista de las ofertas disponibles en diferentes tiendas [OfertaTiendaUIState].
+ * @param isEnDeseos Indica si este juego ya está en la lista de deseos del usuario.
+ * @param onTiendaClick Callback invocado al hacer clic en la oferta de una tienda específica.
+ * @param onAgregarDeseosClick Callback invocado para agregar o eliminar el juego de la lista de deseos.
+ * @param modifier Modificador para personalizar el contenedor principal.
+ */
 @Composable
 fun PanelDetalles(
     tituloJuego: String,

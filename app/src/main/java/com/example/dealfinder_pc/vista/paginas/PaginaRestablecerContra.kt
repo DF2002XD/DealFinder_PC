@@ -19,6 +19,14 @@ import com.example.dealfinder_pc.vista.navegacion.LocalSnackbarHostState
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.rememberCoroutineScope
 
+/**
+ * Pantalla para ingresar un código de recuperación y establecer una nueva contraseña.
+ * 
+ * @param correoAsociado El correo electrónico vinculado a la cuenta cuya contraseña se va a restablecer.
+ * @param onNavigateToLogin Callback para navegar de regreso a la pantalla de inicio de sesión tras completar o cancelar la operación.
+ * @param modifier Modificador opcional para el contenedor visual.
+ * @param viewModel El [RestablecerContraViewModel] que maneja la validación de código y el cambio de contraseña.
+ */
 @Composable
 fun PaginaRestablecerContra(
     correoAsociado: String,

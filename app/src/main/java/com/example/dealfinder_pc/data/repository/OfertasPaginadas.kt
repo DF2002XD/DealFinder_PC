@@ -3,6 +3,15 @@ package com.example.dealfinder_pc.data.repository
 import com.example.dealfinder_pc.data.PaginaOferta
 import kotlin.time.Duration.Companion.milliseconds
 
+/**
+ * Función interna utilitaria para cargar automáticamente todas las páginas de ofertas disponibles.
+ * Emite las páginas cargadas a través de un callback y respeta las pausas necesarias para evitar saturar la API.
+ *
+ * @param paginaInicial Número de página por la que iniciar (debe estar entre 0 y MAX_NUMERO_PAGINA).
+ * @param obtenerPagina Función suspendida que realiza la llamada a la API para obtener una página específica.
+ * @param alCargarPagina Función de callback que se invoca por cada [PaginaOferta] cargada exitosamente.
+ * @return [Result] indicando si se completó la carga de todas las páginas exitosamente o si ocurrió un error.
+ */
 internal suspend fun cargarTodasLasPaginas(
     paginaInicial: Int,
     obtenerPagina: suspend (Int) -> Result<PaginaOferta>,

@@ -20,6 +20,26 @@ import androidx.compose.ui.unit.dp
 import com.example.dealfinder_pc.R
 import com.example.dealfinder_pc.ui.theme.DealFinder_PCTheme
 
+/**
+ * Panel para configurar los filtros de búsqueda en la sección de ofertas.
+ * Permite definir el orden, las tiendas, el precio máximo y condiciones específicas como "Solo gratis".
+ *
+ * @param ordenSeleccionado Criterio de ordenación actualmente seleccionado.
+ * @param onOrdenSeleccionado Callback invocado al cambiar el criterio de ordenación.
+ * @param tiendasDisponibles Lista de tiendas disponibles para filtrar.
+ * @param tiendasSeleccionadas Lista de tiendas actualmente marcadas en el filtro.
+ * @param onTiendaToggle Callback invocado al seleccionar/deseleccionar una tienda.
+ * @param precioMaximo Valor actual para el filtro de precio máximo (en formato cadena).
+ * @param onPrecioMaximoChange Callback invocado al modificar el precio máximo.
+ * @param monedaTexto Texto de la moneda actual (ej. "USD") para mostrar en las etiquetas de precio.
+ * @param soloGratis Booleano que indica si el filtro "Solo juegos gratis" está activo.
+ * @param onSoloGratisChange Callback invocado al alternar el filtro "Solo gratis".
+ * @param soloEnOferta Booleano que indica si el filtro "Solo en oferta" está activo.
+ * @param onSoloEnOfertaChange Callback invocado al alternar el filtro "Solo en oferta".
+ * @param onLimpiarClick Callback invocado al hacer clic en el botón de limpiar filtros.
+ * @param onAplicarClick Callback invocado al hacer clic en el botón de aplicar filtros.
+ * @param modifier Modificador para el contenedor principal.
+ */
 @Composable
 fun PanelFiltros(
     ordenSeleccionado: String,

@@ -8,7 +8,8 @@ import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
 
 /**
- * Objeto Singleton que configura la instancia de Retrofit para conectarse al servidor Spring Boot.
+ * Objeto Singleton que configura la instancia de Retrofit para conectarse al servidor backend.
+ * Se encarga de gestionar interceptores para añadir el token de autenticación a cada solicitud y realizar logs.
  */
 object NetworkModule {
 

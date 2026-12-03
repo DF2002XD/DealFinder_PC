@@ -14,6 +14,16 @@ import com.example.dealfinder_pc.R
 import com.example.dealfinder_pc.ui.theme.DealFinder_PCTheme
 import com.example.dealfinder_pc.viewmodel.uistate.MonedaUIState
 
+/**
+ * Panel para la configuración de la moneda en la aplicación.
+ * Muestra una lista de monedas disponibles para que el usuario seleccione su preferencia.
+ *
+ * @param monedasDisponibles Lista de opciones de moneda, representadas por [MonedaUIState].
+ * @param monedaActual El código o nombre de la moneda actualmente seleccionada (ej. "USD").
+ * @param onMonedaSeleccionada Callback invocado cuando el usuario selecciona una moneda de la lista.
+ * @param onGuardarClick Callback invocado al hacer clic en el botón de guardar.
+ * @param modifier Modificador para el contenedor del panel.
+ */
 @Composable
 fun PanelMoneda(
     monedasDisponibles: List<MonedaUIState>, // Ahora usa la clase del UI State

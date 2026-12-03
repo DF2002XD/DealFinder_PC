@@ -23,6 +23,21 @@ import com.example.dealfinder_pc.ui.theme.DealFinder_PCTheme
 import com.example.dealfinder_pc.ui.theme.bodyFontFamily
 import com.example.dealfinder_pc.ui.theme.displayFontFamily
 
+/**
+ * Panel para restablecer la contraseña tras solicitar un código de recuperación.
+ * Muestra el correo asociado y pide el código recibido junto con la nueva contraseña.
+ *
+ * @param correo Correo electrónico al cual se envió el código.
+ * @param codigo Valor actual introducido en el campo del código de verificación.
+ * @param onCodigoChange Callback para actualizar el código.
+ * @param nuevaContrasena Valor actual de la nueva contraseña.
+ * @param onNuevaContrasenaChange Callback para actualizar la nueva contraseña.
+ * @param repetirContrasena Valor de la confirmación de la nueva contraseña.
+ * @param onRepetirContrasenaChange Callback para actualizar la repetición de la contraseña.
+ * @param errorMessage Mensaje de error, si existe (ej. "Las contraseñas no coinciden" o "Código incorrecto").
+ * @param onCambiarClicked Callback invocado al hacer clic en el botón para confirmar el cambio.
+ * @param onNavigateToLogin Callback para regresar a la pantalla de Login sin cambiar nada.
+ */
 @Composable
 fun TarjetaRestablecerContra(
     correo: String,

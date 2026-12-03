@@ -17,6 +17,13 @@ import com.example.dealfinder_pc.vista.navegacion.LocalSnackbarHostState
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.rememberCoroutineScope
 
+/**
+ * Pantalla para la selección y configuración de tiendas favoritas del usuario.
+ * Presenta una lista de tiendas disponibles mediante casillas de verificación (checkboxes) y permite guardar las preferencias.
+ *
+ * @param modifier Modificador opcional para ajustar el diseño del contenedor.
+ * @param viewModel El [FiltrosViewModel] utilizado para manejar el estado de las tiendas seleccionadas.
+ */
 @Composable
 fun PaginaTienda(
     modifier: Modifier = Modifier,

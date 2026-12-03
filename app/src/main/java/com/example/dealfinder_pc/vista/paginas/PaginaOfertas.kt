@@ -16,6 +16,17 @@ import com.example.dealfinder_pc.ui.theme.DealFinder_PCTheme
 import com.example.dealfinder_pc.viewmodel.vm.OfertasViewModel
 import com.example.dealfinder_pc.vista.misComponentes.PanelOfertas
 
+/**
+ * Pantalla principal que muestra una lista de ofertas de juegos.
+ * Permite buscar juegos por nombre, abrir la pantalla de filtros y navegar a los detalles de una oferta específica.
+ * Maneja la recarga de datos al regresar de aplicar filtros.
+ *
+ * @param onNavigateToFiltros Callback para navegar a la pantalla de configuración de filtros.
+ * @param onNavigateToDetalles Callback para navegar a los detalles de un juego. Recibe el identificador de la oferta.
+ * @param modifier Modificador opcional para el contenedor principal de la pantalla.
+ * @param viewModel El [OfertasViewModel] que gestiona el estado de las ofertas, búsqueda y paginación.
+ * @param savedStateHandle Utilizado para recuperar parámetros de filtro devueltos al regresar a esta pantalla desde [PaginaFiltro].
+ */
 @Composable
 fun PaginaOfertas(
     onNavigateToFiltros: () -> Unit, // Cuando el usuario pincha el botón "FILTROS"

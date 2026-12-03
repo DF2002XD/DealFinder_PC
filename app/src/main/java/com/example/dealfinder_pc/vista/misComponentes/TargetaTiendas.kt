@@ -13,6 +13,17 @@ import androidx.compose.ui.unit.dp
 import com.example.dealfinder_pc.R
 import com.example.dealfinder_pc.ui.theme.DealFinder_PCTheme
 
+/**
+ * Panel para gestionar las tiendas de videojuegos favoritas del usuario.
+ * Muestra una lista de tiendas disponibles, permitiendo al usuario seleccionar
+ * o deseleccionar cuáles desea seguir para recibir ofertas.
+ *
+ * @param tiendasDisponibles Lista con los nombres de todas las tiendas soportadas por la API.
+ * @param tiendasSeleccionadas Lista con los nombres de las tiendas actualmente marcadas.
+ * @param onTiendaToggle Callback invocado al marcar/desmarcar una tienda.
+ * @param onGuardarClick Callback invocado al hacer clic en el botón de guardar.
+ * @param modifier Modificador para el contenedor del panel.
+ */
 @Composable
 fun PanelTiendasFavoritas(
     tiendasDisponibles: List<String>, // Nombres de la API (Steam, GOG...)

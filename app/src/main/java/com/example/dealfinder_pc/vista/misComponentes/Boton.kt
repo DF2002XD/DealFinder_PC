@@ -525,3 +525,28 @@ fun BotonRadioPreview() {
         )
     }
 }
+
+@Preview
+@Composable
+fun BaseOpcionMenuPreview() {
+    DealFinder_PCTheme {
+        BaseOpcionMenu(
+            onClick = {},
+            modifier = Modifier.padding(16.dp)
+        ) {
+            Text(text = "Opción de menú mock")
+        }
+    }
+}
+
+@Preview
+@Composable
+fun BotonCheckboxTextoPreview() {
+    DealFinder_PCTheme {
+        BotonCheckboxTexto(
+            texto = "Acepto los términos",
+            marcado = false,
+            onMarcadoChange = {}
+        )
+    }
+}

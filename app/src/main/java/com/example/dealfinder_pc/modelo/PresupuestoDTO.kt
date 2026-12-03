@@ -1,5 +1,9 @@
 package com.example.dealfinder_pc.modelo
 
+/**
+ * Reservado para el modelo de presupuestos.
+ * Permite definir límites de gasto y arrastrar saldos mensuales.
+ */
 // TODO: Se usará para futuras funcionalidades de gestión de presupuestos.
 /*
 data class PresupuestoRespuestaDTO(

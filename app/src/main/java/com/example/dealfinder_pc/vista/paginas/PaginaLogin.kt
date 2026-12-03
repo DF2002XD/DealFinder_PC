@@ -14,6 +14,16 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.dealfinder_pc.viewmodel.vm.LoginViewModel
 import com.example.dealfinder_pc.vista.misComponentes.Login
 
+/**
+ * Pantalla principal de inicio de sesión de la aplicación.
+ * Muestra el formulario para ingresar correo y contraseña, y permite la navegación hacia el registro y la recuperación de contraseña.
+ *
+ * @param onNavigateToRegistro Función de callback que se ejecuta al presionar el botón de registro.
+ * @param onNavigateToRecuperarContrasenha Función de callback que se ejecuta al presionar el botón de "olvidó contraseña".
+ * @param onLoginSuccess Función de callback que se ejecuta cuando el usuario inicia sesión correctamente. Permite navegar a la pantalla principal.
+ * @param modifier Modificador opcional para personalizar el diseño del contenedor.
+ * @param viewModel El [LoginViewModel] que gestiona el estado y la lógica de esta pantalla.
+ */
 @Composable
 fun PaginaLogin(
     onNavigateToRegistro: () -> Unit,

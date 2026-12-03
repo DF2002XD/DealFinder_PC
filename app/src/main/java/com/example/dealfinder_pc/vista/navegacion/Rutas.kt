@@ -1,6 +1,10 @@
 @file:Suppress("unused", "ConstPropertyName", "PackageName")
 package com.example.dealfinder_pc.vista.navegacion
 
+/**
+ * Objeto que define las rutas de navegación utilizadas en la aplicación.
+ * Proporciona constantes para las rutas estáticas y funciones auxiliares para construir rutas que requieren parámetros.
+ */
 object Rutas {
     // Rutas sin menú inferior (Onboarding / Autenticación)
     const val Login = "login"
@@ -22,7 +26,19 @@ object Rutas {
     const val Moneda = "moneda"
 
     // Funciones auxiliares para rutas con parámetros
+    /**
+     * Construye la ruta para navegar a los detalles de una oferta específica.
+     * @param id Identificador único de la oferta (juego).
+     * @return Cadena con la ruta formateada "detalles_oferta/{id}".
+     */
     fun detallesOferta(id: String) = "detalles_oferta/$id"
+
+    /**
+     * Construye la ruta para navegar a la pantalla de restablecimiento de contraseña.
+     * El correo es codificado para enviarse de forma segura en la URL de navegación.
+     * @param correo El correo electrónico al que se enviará el restablecimiento.
+     * @return Cadena con la ruta formateada "restablecer_contrasena/{encodedEmail}".
+     */
     fun restablecerContrasenha(correo: String): String {
         val encodedEmail = android.net.Uri.encode(correo)
         return "restablecer_contrasena/$encodedEmail"

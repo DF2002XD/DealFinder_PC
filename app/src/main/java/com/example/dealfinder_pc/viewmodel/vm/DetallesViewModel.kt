@@ -16,6 +16,13 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.Locale
 
+/**
+ * ViewModel encargado de la lógica y presentación detallada de un juego en particular, 
+ * junto con sus diferentes opciones de compra o comparativa en múltiples tiendas.
+ *
+ * @property repository Repositorio de ofertas para obtener los detalles e históricos de un juego específico.
+ * @property deseosRepo Repositorio para la gestión de la lista de deseos.
+ */
 class DetallesViewModel(
     private val repository: IOfertasRepository = OfertasRepository(),
     private val deseosRepo: IDeseosRepository = DeseosRepository()
@@ -23,6 +30,10 @@ class DetallesViewModel(
     private val _uiState = MutableStateFlow(DetallesUIState())
     val uiState: StateFlow<DetallesUIState> = _uiState.asStateFlow()
 
+    /**
+     * Pide los detalles completos del juego especificado al backend para su renderizado en la UI.
+     * @param idOferta El identificador único del juego en el sistema u oferta (ej: el que devuelve CheapShark o el proxy).
+     */
     fun cargarDetalles(idOferta: String) {
         _uiState.update { it.copy(isLoading = true, idOferta = idOferta, errorMessage = null) }
 
@@ -71,6 +82,10 @@ class DetallesViewModel(
         }
     }
 
+    /**
+     * Alterna la adición/eliminación del juego actual de la lista de deseos del usuario.
+     * Lo actualiza inmediatamente de forma optimista en la interfaz, y luego notifica al servidor en segundo plano.
+     */
     fun toggleDeseos() {
         val currentState = _uiState.value
         val gameId = currentState.idOferta

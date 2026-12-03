@@ -12,6 +12,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+/**
+ * ViewModel encargado de la lógica y presentación del Perfil del usuario.
+ * Carga los datos de usuario y permite la modificación de alertas u otras preferencias.
+ *
+ * @property repository Repositorio de usuario para consultar y actualizar datos del perfil.
+ */
 class PerfilViewModel(
     private val repository: IUsuarioRepository = UsuarioRepository()
 ) : ViewModel() {
@@ -22,10 +28,16 @@ class PerfilViewModel(
         cargarDatosUsuario()
     }
 
+    /**
+     * Fuerza la recarga de los datos de usuario desde el servidor.
+     */
     fun recargarDatos() {
         cargarDatosUsuario()
     }
 
+    /**
+     * Carga internamente los datos del usuario utilizando el repositorio y actualiza el estado (UIState).
+     */
     private fun cargarDatosUsuario() {
         println("PerfilViewModel: cargarDatosUsuario() INICIADO")
         _uiState.update { it.copy(isLoading = true) }
@@ -54,6 +66,10 @@ class PerfilViewModel(
         }
     }
 
+    /**
+     * Activa o desactiva las alertas/avisos de ofertas y envía el cambio al servidor.
+     * @param activo `true` para activar las notificaciones, `false` para desactivarlas.
+     */
     fun toggleAvisos(activo: Boolean) {
         println("PerfilViewModel: toggleAvisos($activo)")
         _uiState.update { it.copy(avisosActivados = activo) }
@@ -68,6 +84,9 @@ class PerfilViewModel(
         }
     }
 
+    /**
+     * Cierra la sesión del usuario limpiando el token local en la memoria y persistencia (SharedPreferences).
+     */
     fun cerrarSesionLocal() {
         // Al cerrar sesión, limpiamos el token de la memoria RAM y de persistencia local
         com.example.dealfinder_pc.data.retrofit.network.NetworkModule.authToken = null

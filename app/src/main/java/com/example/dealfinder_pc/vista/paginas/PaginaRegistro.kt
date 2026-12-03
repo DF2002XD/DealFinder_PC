@@ -14,6 +14,15 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.dealfinder_pc.viewmodel.vm.RegistroViewModel
 import com.example.dealfinder_pc.vista.misComponentes.Registro
 
+/**
+ * Pantalla que presenta el formulario de registro para nuevos usuarios.
+ * Permite ingresar un nombre de usuario, correo electrónico, contraseña y su confirmación.
+ *
+ * @param onNavigateBack Callback que se ejecuta para regresar a la pantalla anterior (típicamente login).
+ * @param onRegisterSuccess Callback que se dispara tras un registro exitoso, navegando hacia la pantalla principal de la aplicación.
+ * @param modifier Modificador opcional para el contenedor.
+ * @param viewModel El [RegistroViewModel] que maneja el estado del registro y las validaciones.
+ */
 @Composable
 fun PaginaRegistro(
     onNavigateBack: () -> Unit,

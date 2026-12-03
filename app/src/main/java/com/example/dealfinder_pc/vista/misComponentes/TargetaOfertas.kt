@@ -24,6 +24,22 @@ import com.example.dealfinder_pc.ui.theme.DealFinder_PCTheme
 import com.example.dealfinder_pc.ui.theme.bodyFontFamily
 import com.example.dealfinder_pc.viewmodel.uistate.OfertaUIState
 
+/**
+ * Panel principal de la sección de Ofertas.
+ * Contiene la barra de búsqueda, botón de filtros y la lista de juegos en oferta.
+ *
+ * @param monedaActual Nombre o símbolo de la moneda actualmente configurada.
+ * @param busquedaActual El texto actual introducido en el buscador.
+ * @param onBusquedaChange Callback invocado al cambiar el texto de búsqueda.
+ * @param onFiltrosClick Callback invocado al hacer clic en el botón de FILTROS.
+ * @param textoFiltroActivo Resumen en texto de los filtros aplicados (ej: "Todas las ofertas · mejor oferta primero").
+ * @param ofertas Lista de ofertas a mostrar, de tipo [OfertaUIState].
+ * @param onOfertaClick Callback invocado al hacer clic en una oferta para ver sus detalles.
+ * @param modifier Modificador para el contenedor del panel.
+ * @param onLoadMore Callback invocado cuando el usuario se desplaza al final de la lista, para cargar más datos.
+ * @param isLoading Indica si actualmente se están cargando los datos.
+ * @param errorMessage Mensaje de error para mostrar al usuario, si ocurre algún problema al cargar.
+ */
 @Composable
 fun PanelOfertas(
     monedaActual: String, // Para pintar "Precios en $monedaActual"

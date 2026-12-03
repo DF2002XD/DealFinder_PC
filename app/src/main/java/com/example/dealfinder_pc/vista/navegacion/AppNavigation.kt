@@ -58,10 +58,24 @@ import com.example.dealfinder_pc.vista.misComponentes.TopAppBarNav
 import com.example.dealfinder_pc.vista.misComponentes.AppSnackbarHost
 import androidx.core.net.toUri
 
+/**
+ * Proveedor local para el estado global del Snackbar en la aplicación.
+ */
 val LocalSnackbarHostState = compositionLocalOf<SnackbarHostState> {
     error("No SnackbarHostState provided")
 }
 
+/**
+ * Componente principal que gestiona la navegación en toda la aplicación utilizando Jetpack Navigation Compose.
+ * Configura el `NavHost`, las barras de aplicación (superior e inferior), y los `Snackbar` globales.
+ * Define todas las rutas (grafo de navegación) y las transiciones entre las distintas pantallas de la app.
+ *
+ * El grafo se divide en dos bloques principales:
+ * - **Autenticación**: Pantallas de Login, Registro, Recuperar y Restablecer Contraseña.
+ * - **Principal**: Rutas accesibles tras el login (Ofertas, Deseos, Presupuesto, Perfil y subpantallas como Filtros y Detalles).
+ *
+ * @param appViewModel ViewModel que maneja el estado de la navegación, como la determinación de la ruta inicial (verifica sesión).
+ */
 @Composable
 fun AppNavigation(
     appViewModel: AppNavigationViewModel = viewModel()
@@ -313,7 +327,12 @@ fun AppNavigation(
 }
 }
 
-// Pantalla temporal para las rutas del menú que aún no estan hechas "Páginas"
+/**
+ * Pantalla temporal para las rutas del menú que aún no están implementadas (como "Presupuesto").
+ * Muestra un texto centrado en pantalla.
+ *
+ * @param texto El texto que se mostrará en el centro de la pantalla.
+ */
 @Composable
 fun PlaceholderPantalla(texto: String) {
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

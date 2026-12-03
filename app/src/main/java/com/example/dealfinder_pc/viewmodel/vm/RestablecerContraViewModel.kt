@@ -12,6 +12,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+/**
+ * ViewModel encargado de la pantalla final de restablecimiento de contraseña.
+ * Solicita el código recibido en el correo y los datos de la nueva contraseña.
+ *
+ * @property authRepository Repositorio de autenticación.
+ */
 class RestablecerContraViewModel(
     private val authRepository: IAuthRepository = AuthRepository()
 ) : ViewModel() {
@@ -19,18 +25,37 @@ class RestablecerContraViewModel(
     private val _uiState = MutableStateFlow(RestablecerContraUIState())
     val uiState: StateFlow<RestablecerContraUIState> = _uiState.asStateFlow()
 
+    /**
+     * Guarda el código de recuperación en el estado.
+     * @param codigo El código recibido en el correo.
+     */
     fun actualizarCodigo(codigo: String) {
         _uiState.update { it.copy(codigo = codigo, errorMessage = null) }
     }
 
+    /**
+     * Guarda la nueva contraseña introducida por el usuario.
+     * @param contrasena Contraseña deseada.
+     */
     fun actualizarNuevaContrasena(contrasena: String) {
         _uiState.update { it.copy(nuevaContrasena = contrasena, errorMessage = null) }
     }
 
+    /**
+     * Guarda la confirmación de la contraseña introducida por el usuario.
+     * @param contrasena Repetición de la contraseña.
+     */
     fun actualizarRepetirContrasena(contrasena: String) {
         _uiState.update { it.copy(repetirContrasena = contrasena, errorMessage = null) }
     }
 
+    /**
+     * Comprueba localmente el formato y coincidencia de las contraseñas para luego consumar
+     * el cambio definitivo de contraseña contra el backend usando el token de recuperación.
+     *
+     * @param correoAsociado El correo introducido previamente.
+     * @param onSuccess Callback en caso de éxito.
+     */
     fun restablecerContrasena(correoAsociado: String, onSuccess: () -> Unit) {
         val state = _uiState.value
 

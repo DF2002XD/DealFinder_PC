@@ -19,6 +19,14 @@ import com.example.dealfinder_pc.R
 import com.example.dealfinder_pc.ui.theme.DealFinder_PCTheme
 import com.example.dealfinder_pc.ui.theme.bodyFontFamily
 
+/**
+ * Componente que muestra un campo de texto estilizado para realizar búsquedas.
+ * Incluye un placeholder y opciones de teclado configuradas para la acción de búsqueda.
+ *
+ * @param textoBusqueda El valor actual del campo de texto de búsqueda.
+ * @param onTextoCambiado Callback que se invoca cuando el texto cambia.
+ * @param modifier Modificador para personalizar el diseño del componente.
+ */
 @Composable
 fun Buscador(
     textoBusqueda: String,

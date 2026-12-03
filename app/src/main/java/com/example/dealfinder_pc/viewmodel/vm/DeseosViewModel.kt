@@ -13,6 +13,12 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.Locale
 
+/**
+ * ViewModel que maneja la lógica de la lista de deseos del usuario.
+ * Permite cargar, recargar y eliminar juegos de la lista de deseos.
+ *
+ * @property repository Repositorio que maneja las operaciones de la lista de deseos.
+ */
 class DeseosViewModel(
     private val repository: IDeseosRepository = DeseosRepository()
 ) : ViewModel() {
@@ -23,10 +29,17 @@ class DeseosViewModel(
         cargarDeseos()
     }
     
+    /**
+     * Fuerza la recarga de los datos de la lista de deseos desde el servidor.
+     */
     fun recargarDatos() {
         cargarDeseos()
     }
 
+    /**
+     * Carga internamente la lista de deseos desde el repositorio y actualiza el estado de la UI,
+     * transformando los datos de dominio al formato de presentación.
+     */
     private fun cargarDeseos() {
         _uiState.update { it.copy(isLoading = true) }
         viewModelScope.launch {
@@ -66,11 +79,23 @@ class DeseosViewModel(
         }
     }
 
+    /**
+     * Marca un juego de la lista de deseos como comprado.
+     * Actualmente ejecuta el mismo flujo que borrar el juego de la lista.
+     *
+     * @param idJuego Identificador del juego.
+     */
     fun marcarComoComprado(idJuego: String) {
         // En la realidad, esto actualizaría el presupuesto mensual y borraría o marcaría el juego en DB.
         eliminarJuego(idJuego)
     }
 
+    /**
+     * Elimina un juego de la lista de deseos y actualiza el estado visual inmediatamente.
+     * Envía la petición al backend en segundo plano y revierte si hay fallo.
+     *
+     * @param idJuego Identificador del juego a eliminar.
+     */
     fun eliminarJuego(idJuego: String) {
         val listaActualizada = _uiState.value.juegosEnDeseos.filter { it.id != idJuego }
         val juegoABorrar = _uiState.value.juegosEnDeseos.find { it.id == idJuego }

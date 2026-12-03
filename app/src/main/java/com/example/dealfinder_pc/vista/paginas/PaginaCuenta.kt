@@ -20,6 +20,14 @@ import com.example.dealfinder_pc.vista.navegacion.LocalSnackbarHostState
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.rememberCoroutineScope
 
+/**
+ * Pantalla que permite al usuario gestionar su cuenta.
+ * Incluye opciones para actualizar el correo electrónico y cambiar la contraseña actual.
+ *
+ * @param onRecuperarContrasenhaClick Callback que se ejecuta cuando el usuario desea recuperar/restablecer su contraseña desde fuera de sesión o al olvidar la actual.
+ * @param modifier Modificador opcional para ajustar el diseño del contenedor.
+ * @param viewModel El [CuentaViewModel] que maneja la lógica de actualización de los datos del usuario.
+ */
 @Composable
 fun PaginaCuenta(
     onRecuperarContrasenhaClick: () -> Unit,

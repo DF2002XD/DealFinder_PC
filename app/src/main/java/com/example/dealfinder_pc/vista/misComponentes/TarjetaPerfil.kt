@@ -16,6 +16,19 @@ import com.example.dealfinder_pc.R
 import com.example.dealfinder_pc.ui.theme.DealFinder_PCTheme
 import com.example.dealfinder_pc.viewmodel.uistate.PerfilUIState
 
+/**
+ * Componente principal que representa la vista del perfil de usuario.
+ * Muestra los datos del usuario y proporciona botones para acceder a diferentes configuraciones.
+ *
+ * @param perfilData Estado de la interfaz que contiene los datos a mostrar del perfil (nombre, correo, presupuesto, etc.).
+ * @param onCuentaClick Callback invocado al hacer clic en "Correo electrónico y contraseña".
+ * @param onPresupuestoClick Callback invocado al hacer clic en "Presupuesto mensual".
+ * @param onMonedaClick Callback invocado al hacer clic en la opción de Moneda.
+ * @param onTiendasClick Callback invocado al hacer clic en "Tiendas favoritas".
+ * @param onAvisosToggle Callback invocado al alternar el interruptor de avisos de ofertas.
+ * @param onCerrarSesionClick Callback invocado al hacer clic en "Cerrar sesión".
+ * @param modifier Modificador para el contenedor principal.
+ */
 @Composable
 fun TarjetaPerfil(
     perfilData: PerfilUIState,
